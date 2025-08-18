@@ -1,1 +1,74 @@
-﻿ 
+﻿@model ExpenseManagement.Core.ViewModels.Expenses.ExpenseModel
+
+<table id="data-table" class="talbe" border="1">
+    <thead>
+        <tr>
+            <th>Expense Name</th>
+            <th>Expense Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Food</td>
+            <td>2025/01/02</td>
+        </tr>
+    </tbody>
+</table>
+
+@section Scripts
+{
+    <script>
+        $(document).ready(function()
+        {
+            LoadTable();
+        });
+
+        function LoadTable()
+        {
+            $('#data-table').dataTable({
+                "pageLength":10,
+                "serverSide":true,
+                "processing":true,
+                "filter":false,
+                "ordering":true,
+                "deferRender":true,
+                "autoWidth":false,
+                "drawCallback":function()
+                {
+                    $('data-table-wrapper').children().eq(1).css("overflow","auto");
+                }, 
+                "ajax":
+                {
+
+                    "type": "POST" ,
+                    "url":"Admin/Expense/DataHandlerExpense",
+                    "contentType":"application/json",
+                    "headers":{'RequestVerificationToken':$('name=__RequestVerificationToken').val()},
+                    "data":fucntion(data)
+                    {
+                        data.ExpenseName=$(ExpenseName).val()||null;
+                        return JSON.stringify(data;
+                    }
+
+                }
+            });
+
+        }
+    </script>
+}
+
+@* 
+<table  border="1"> 
+    <thead>
+        <tr>
+            <th>Expense Name</th>
+            <th>Expense Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Food</td>
+            <td>2025/01/02</td>
+        </tr>
+    </tbody>
+</table> *@  

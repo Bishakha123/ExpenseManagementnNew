@@ -15,4 +15,10 @@
     <Folder Include="Areas\Admin\Models\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\ExpenseManagement.Core\ExpenseManagement.Core.csproj" />
+    <ProjectReference Include="..\ExpenseManagement.Data\ExpenseManagement.Data.csproj" />
+    <ProjectReference Include="..\ExpenseManagement.Services\ExpenseManagement.Services.csproj" />
+  </ItemGroup>
+
 </Project>
